@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supermercado en Línea</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Barra de Navegación -->
+    <nav class="navbar">
+        <div class="logo">Supermercado</div>
+        <div class="nav-links">
+            <button id="btn-catalogo" class="nav-btn">Catálogo</button>
+            <button id="btn-carrito" class="nav-btn">Carrito (<span id="cart-count">0</span>)</button>
+            <button id="btn-mis-pedidos" class="nav-btn hidden">Mis Pedidos</button>
+            <button id="btn-admin" class="nav-btn hidden">Panel Admin</button>
+            <button id="btn-login" class="nav-btn">Iniciar Sesión</button>
+            <button id="btn-logout" class="nav-btn hidden">Cerrar Sesión</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- SECCIÓN: Autenticación (Login / Registro) -->
+        <section id="auth-section" class="hidden">
+            <h2 id="auth-title">Iniciar Sesión</h2>
+            <form id="login-form">
+                <input type="email" id="login-email" placeholder="Correo electrónico" required>
+                <input type="password" id="login-password" placeholder="Contraseña" required>
+                <button type="submit">Entrar</button>
+            </form>
+            <p class="toggle-auth">¿No tienes cuenta? <a href="#" id="toggle-register">Regístrate aquí</a></p>
+
+            <!-- Formulario de Registro (Oculto por defecto) -->
+            <form id="register-form" class="hidden">
+                <input type="text" id="reg-nombre" placeholder="Nombre completo" required>
+                <input type="email" id="reg-email" placeholder="Correo electrónico" required>
+                <input type="password" id="reg-password" placeholder="Contraseña" required>
+                <button type="submit">Registrarse</button>
+            </form>
+        </section>
+
+        <!-- SECCIÓN: Catálogo de Productos -->
+        <section id="catalog-section">
+            <h2>Nuestro Catálogo</h2>
+            <div class="filters">
+                <input type="text" id="search-input" placeholder="Buscar producto...">
+                <select id="category-filter">
+                    <option value="">Todas las categorías</option>
+                    <option value="Carnes y Aves">Carnes y Aves</option>
+                    <option value="Lácteos">Lácteos</option>
+                    <option value="Pescados">Pescados</option>
+                    <option value="Embutidos">Embutidos</option>
+                    <option value="Bebidas">Bebidas</option>
+                </select>
+            </div>
+            <div id="product-list" class="grid-productos">
+                <!-- Aquí JavaScript inyectará las tarjetas de productos -->
+            </div>
+        </section>
+
+        <!-- SECCIÓN: Carrito de Compras -->
+        <section id="cart-section" class="hidden">
+            <h2>Tu Carrito</h2>
+            <div id="cart-items">
+                <!-- Aquí JavaScript inyectará los items del carrito -->
+            </div>
+            <div class="cart-total">
+                <h3>Total: $<span id="cart-total-price">0.00</span></h3>
+                <button id="btn-checkout" class="btn-primary">Realizar Pedido</button>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: Mis Pedidos (Cliente) -->
+        <section id="orders-section" class="hidden">
+            <h2>Mis Pedidos</h2>
+            <div id="orders-list">
+                <!-- Aquí JavaScript inyectará el historial -->
+            </div>
+        </section>
+
+        <!-- SECCIÓN: Panel de Administración -->
+        <section id="admin-section" class="hidden">
+            <h2>Panel de Administración</h2>
+
+            <div class="admin-productos">
+                <h3>Gestionar Productos</h3>
+                <form id="admin-product-form">
+                    <input type="hidden" id="admin-prod-id">
+                    <input type="text" id="admin-prod-nombre" placeholder="Nombre" required>
+                    <input type="text" id="admin-prod-desc" placeholder="Descripción" required>
+                    <input type="number" id="admin-prod-precio" placeholder="Precio" required>
+                    <input type="text" id="admin-prod-categoria" placeholder="Categoría" required>
+                    <input type="number" id="admin-prod-stock" placeholder="Stock" required>
+                    <input type="text" id="admin-prod-imagen" placeholder="URL de la imagen" required>
+                    <button type="submit" class="btn-primary">Guardar Producto</button>
+                </form>
+                <div id="admin-product-list">
+                    <!-- Tabla de productos para el admin -->
+                </div>
+            </div>
+
+            <div class="admin-pedidos">
+                <h3>Gestionar Pedidos</h3>
+                <div id="admin-orders-list">
+                    <!-- Lista de pedidos para el admin -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
