@@ -35,4 +35,4 @@ Sigue estos pasos para ejecutar el proyecto en otra computadora:
 
 
 ## Buenos dias,tardes o noches!
-## Este proyecto fue realizado de manera individual por su servidor mencionado mas arriba. Por eso aqui no se encontrar informacion de otros colegas/companeros. De igual manera en el github, solo se veran mis commits. Gracias a todos! espero le! guste mi proyecto!
+## Este proyecto fue realizado de manera individual por su servidor mencionado mas arriba. Por eso aqui no se encontrara informacion de otros colegas/compañeros. De igual manera en el github, solo se veran mis commits. Gracias a todos! espero les guste mi proyecto!
